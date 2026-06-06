@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MQMH CAR DASH | Enterprise Fleet Management</title>
+    <meta name="description" content="Intelligent Automotive Fleet Management System for Mary Queen’s Mission Hospital.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=1.0.3">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Tesseract.js for OCR -->
+    <script src='https://unpkg.com/tesseract.js@v2.1.0/dist/tesseract.min.js'></script>
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="icon" type="image/png" href="assets/mqmh-logo.png">
+    <link rel="apple-touch-icon" href="assets/mqmh-logo.png">
+</head>
+<body class="dark-theme">
+    <!-- Global Root Watermark -->
+    <div class="app-watermark"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass">
+            <div class="logo-container" onclick="window.location.hash='#dashboard'; window.location.reload();" style="cursor: pointer;">
+                <div class="hospital-logo">
+                    <img src="assets/mqmh-logo.png" alt="MQMH Logo">
+                </div>
+                <div class="logo-text">
+                    <h1>MQMH</h1>
+                    <span>CAR DASH</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" id="nav-dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#fleet" class="nav-item" id="nav-fleet">
+                    <i data-lucide="truck"></i>
+                    <span>Fleet Manager</span>
+                </a>
+                <a href="#maintenance" class="nav-item" id="nav-maintenance">
+                    <i data-lucide="wrench"></i>
+                    <span>Maintenance</span>
+                </a>
+                <a href="#compliance" class="nav-item" id="nav-compliance">
+                    <i data-lucide="shield-check"></i>
+                    <span>Compliance</span>
+                </a>
+                <a href="#reports" class="nav-item" id="nav-reports">
+                    <i data-lucide="file-text"></i>
+                    <span>Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <h2>Mary Queen’s Mission Hospital</h2>
+                <span>Enterprise Edition</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar glass">
+                    <i data-lucide="search"></i>
+                    <label for="global-search" class="visually-hidden">Search fleet assets</label>
+                    <input type="text" id="global-search" name="global-search" placeholder="Search vehicles, logs, or reports...">
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon glass" id="btn-notifications" onclick="App.navigate('compliance')">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge" id="notif-count">0</span>
+                    </button>
+                    <button class="btn-primary" id="btn-add-vehicle">
+                        <i data-lucide="plus"></i>
+                        <span>Add Vehicle</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Smart Reminders Banner -->
+            <div id="reminders-banner" class="reminders-container">
+                <!-- Reminder cards injected here -->
+            </div>
+
+            <!-- Page Sections -->
+            <section id="page-dashboard" class="page-section active">
+                <!-- Dashboard content will be injected here -->
+            </section>
+
+            <section id="page-fleet" class="page-section">
+                <!-- Fleet content will be injected here -->
+            </section>
+
+            <section id="page-maintenance" class="page-section">
+                <!-- Maintenance content will be injected here -->
+            </section>
+
+            <section id="page-compliance" class="page-section">
+                <!-- Compliance content will be injected here -->
+            </section>
+
+            <section id="page-reports" class="page-section">
+                <!-- Reports content will be injected here -->
+            </section>
+        </main>
+
+        <!-- Modals -->
+        <div id="modal-container" class="modal-overlay">
+            <div class="modal glass" id="vehicle-modal">
+                <!-- Vehicle Form Modal -->
+            </div>
+            <div id="maintenance-modal" class="modal glass">
+                <!-- Maintenance Log Modal -->
+            </div>
+        </div>
+
+        <!-- Global Toast -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- Notification Drawer -->
+        <div id="drawer-overlay" class="drawer-overlay" onclick="App.toggleDrawer(false)"></div>
+        <div id="notification-drawer" class="notification-drawer glass">
+            <div class="drawer-header-modern">
+                <div class="notif-header-bubble glass">
+                    <div class="notif-header-icon">
+                        <i data-lucide="bell"></i>
+                        <span class="active-dot"></span>
+                    </div>
+                    <span class="notif-header-text">Compliance Alerts</span>
+                    <div class="header-bubble-actions">
+                        <button class="btn-bubble-tool" id="btn-notif-expand" onclick="Dashboard.toggleExpandNotif()" title="Toggle Enlarge">
+                            <i data-lucide="maximize-2"></i>
+                        </button>
+                        <button class="btn-bubble-tool" onclick="Dashboard.scrollToNotifEnd()" title="Scroll Down">
+                            <i data-lucide="chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="btn-close-circle" onclick="App.toggleDrawer(false)" title="Close Alerts"><i data-lucide="x"></i></button>
+            </div>
+            <div class="drawer-content">
+                <div class="notif-filters">
+                    <button class="filter-chip active">All</button>
+                    <button class="filter-chip">Critical</button>
+                    <button class="filter-chip">Insurance</button>
+                    <button class="filter-chip">Road Tax</button>
+                    <button class="filter-chip">Fitness Renewal</button>
+                    <button class="filter-chip">Expired</button>
+                    <button class="filter-chip">Upcoming</button>
+                </div>
+                <div id="notif-list" class="notif-list">
+                    <!-- Notifications injected here -->
+                </div>
+            </div>
+            <div class="drawer-footer">
+                <button class="btn-secondary full-width" onclick="Dashboard.markAllRead()">Mark all as read</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Scripts -->
+    <script src="js/utils.js?v=1.1.0"></script>
+    <script src="js/storage.js?v=1.1.0"></script>
+    <script src="js/whatsapp.js?v=1.1.0"></script>
+    <script src="js/dashboard.js?v=1.1.0"></script>
+    <script src="js/fleet.js?v=1.1.0"></script>
+    <script src="js/maintenance.js?v=1.1.0"></script>
+    <script src="js/compliance.js?v=1.1.0"></script>
+    <script src="js/reports.js?v=1.1.0"></script>
+    <script src="js/app.js?v=1.1.0"></script>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
